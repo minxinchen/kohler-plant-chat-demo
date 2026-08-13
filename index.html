@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="以 Köhler 植物圖文百科八筆已核准書證為範圍的繁體中文問答測試版。" />
+    <meta name="theme-color" content="#173f35" />
+    <title>Köhler 植物圖鑑問答｜文字 MVP</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#question">直接前往提問</a>
+    <header class="hero">
+      <nav class="topbar" aria-label="主要資訊">
+        <a class="brand" href="./" aria-label="Köhler 植物圖鑑問答首頁">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span>Köhler 植物圖鑑問答</span>
+        </a>
+        <div class="release-badges">
+          <span class="badge">v0.1.0</span>
+          <span class="badge badge-muted">文字限定</span>
+        </div>
+      </nav>
+      <div class="hero-copy">
+        <p class="eyebrow">A SMALL, TRACEABLE BOTANICAL READER</p>
+        <h1>問這本書，<br /><em>也看得見根據。</em></h1>
+        <p class="lede">
+          這是公開測試版：只依 8 筆已人工核准的 Köhler 書中摘要回答，植物名稱優先對照台灣公開資料，每個回答附原書 PDF 頁碼。
+        </p>
+      </div>
+      <div class="hero-leaf" aria-hidden="true">
+        <span class="leaf leaf-one"></span><span class="leaf leaf-two"></span><span class="leaf leaf-three"></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat-panel" aria-labelledby="chat-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">BOOK-BOUND CHAT</p>
+            <h2 id="chat-title">向圖鑑提問</h2>
+          </div>
+          <span id="data-status" class="status" role="status">載入書證中…</span>
+        </div>
+
+        <div id="conversation" class="conversation" aria-live="polite" aria-label="問答內容">
+          <article class="message message-bot">
+            <div class="avatar" aria-hidden="true">葉</div>
+            <div class="bubble">
+              <p>你可以用繁體中文或英文提問。這版會理解英文問題，但統一以繁體中文回答。</p>
+              <p class="microcopy">例如：「便秘的歷史記載是什麼？」或 “What does the book say about piperine?”</p>
+            </div>
+          </article>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <label for="question">你的問題</label>
+          <div class="input-row">
+            <textarea id="question" name="question" rows="2" maxlength="500" required placeholder="請問這本書如何描述胡椒鹼？"></textarea>
+            <button id="ask-button" type="submit">查書回答</button>
+          </div>
+          <div class="composer-meta">
+            <span>問題只在你的瀏覽器中處理，不會上傳。</span>
+            <span id="char-count">0 / 500</span>
+          </div>
+        </form>
+
+        <div class="examples" aria-label="範例問題">
+          <button type="button" data-question="便秘的時候有什麼植物可以用？">便秘與歷史用途</button>
+          <button type="button" data-question="What does the book say about piperine?">Piperine in English</button>
+          <button type="button" data-question="馬錢有毒嗎？">馬錢的毒性</button>
+          <button type="button" data-question="天秤座相關的植物有哪些？">範圍外測試</button>
+        </div>
+      </section>
+
+      <aside class="reference-panel" aria-labelledby="reference-title">
+        <p class="section-kicker">CURRENT COVERAGE</p>
+        <h2 id="reference-title">目前可問的植物</h2>
+        <div id="plant-list" class="plant-list" aria-busy="true"></div>
+
+        <div class="boundary-card">
+          <h3>這版會守住三條邊界</h3>
+          <ol>
+            <li><span>01</span>植物事實只取自已核准書證。</li>
+            <li><span>02</span>台灣名稱是外部 metadata，不混成原書內容。</li>
+            <li><span>03</span>不提供現代診斷、劑量或自行用藥建議。</li>
+          </ol>
+        </div>
+
+        <div class="release-card">
+          <p><strong>資料覆蓋</strong><span>8 筆 / 54 段</span></p>
+          <p><strong>全書頁面</strong><span>1.41%</span></p>
+          <p><strong>圖像推理</strong><span>尚未開放</span></p>
+          <a href="https://github.com/minxinchen/kohler-plant-chat-demo/issues/new?title=%E8%A9%A6%E7%94%A8%E5%9B%9E%E9%A5%8B" target="_blank" rel="noreferrer">回報回答問題 ↗</a>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Public text MVP · Köhler book evidence + separate Taiwan naming metadata</p>
+      <p>本服務不是醫療建議，也不是全書完成版。</p>
+    </footer>
+  </body>
+</html>

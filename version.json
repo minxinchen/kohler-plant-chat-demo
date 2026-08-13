@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "release_date": "2026-08-13",
+  "approved_records": 8,
+  "approved_chunks": 54,
+  "book_page_coverage_percent": 1.41,
+  "mode": "static-text-evidence-demo",
+  "image_reasoning": false,
+  "medical_advice": false,
+  "author": "Nio (Master)",
+  "built_by": "Codex (GPT-5)"
+}
